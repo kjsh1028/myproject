@@ -326,17 +326,34 @@
       "fee": "",
       "currency": "KRW",
       "country": "",
-      "desc": "",
+      "desc": "HYB컴퍼니 운영 자문(의료 무역 포함). 중국 常州医疗器材总厂 등 공장에서 수액세트·주사기·장갑·소변백 등 의료소모품 소싱, 한국 KGMP·수입 인허가 진행 중. 중국 측 창구는 杜雪(上海美彤)·沈总.",
       "personIds": [
-        "mqc1dtgr5tl"
+        "mqc1dtgr5tl",
+        "mxhi1qbwu7t"
       ],
       "actions": [],
-      "timeline": [],
-      "docs": [],
+      "timeline": [
+        {
+          "id": "mxhi1qbwo10",
+          "date": "2026-12-10",
+          "channel": "위챗",
+          "who": "杜雪(두 원장)",
+          "content": "姜代表(강병환)와 급여 협상 결렬 통보. 제시 조건은 HYB 팀장급 기준 월 CNY 12,500 + 법인카드(출장·접대). 杜雪은 崔社长·金部长 수준을 기대했다며 수용 불가, 다른 프로젝트로 전환하겠다고 함. 2년간 공장 10여 곳 연결·英科医疗 HYB 전용 15% 할인 약속·공장별 HYB 전용 위챗 업무방 구축을 성과로 주장하고, 발주 지연 원인은 한국 KGMP 등록 미완료라고 함. 전문은 00_강병환 이메일 기록부 참조."
+        }
+      ],
+      "docs": [
+        {
+          "id": "mxhi1qbwxf8",
+          "name": "00_강병환 이메일 기록부",
+          "url": "https://docs.google.com/document/d/1QjNCAttbBOA8fRi98SrjJJK9KDyT0Tt_-bYtnZKm85Q/edit",
+          "docType": "기타",
+          "type": "link"
+        }
+      ],
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-13",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-10",
       "driveLink": "https://drive.google.com/drive/folders/1mWrrdKVfmap0UdvAvM041RkyvQGZKkYO",
       "progress": []
     },
@@ -1126,6 +1143,22 @@
       "lang": "",
       "rating": 0,
       "memo": ""
+    },
+    {
+      "id": "mxhi1qbwu7t",
+      "logs": [],
+      "createdAt": "2026-12-10",
+      "name": "杜雪(두 원장)",
+      "org": "上海美彤",
+      "title": "",
+      "role": "파트너",
+      "phone": "",
+      "email": "",
+      "wechat": "위챗",
+      "country": "중국",
+      "lang": "중국어",
+      "rating": 0,
+      "memo": "HYB 중국 소싱·공장 접촉 창구. 沈总과 함께 2년간 공장 10여 개 연결. 2026-12-10 급여 협상 결렬로 이탈 통보."
     }
   ],
   "deleted": [
