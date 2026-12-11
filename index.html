@@ -321,6 +321,7 @@ textarea { resize: none; line-height: 1.6; }
   <div class="cat-bar" id="cat-bar">
     <div class="cat-tab on" onclick="setCat('important')">⭐ 중요</div>
     <div class="cat-tab" onclick="setCat('normal')">일반</div>
+    <div class="cat-tab" onclick="setCat('alex')">알렉스</div>
     <div class="cat-tab" onclick="setCat('process')">처리</div>
   </div>
   <div id="process-bar" style="display:none;background:#e8ecf5;border-bottom:1px solid #d0d8ec;flex-shrink:0">
@@ -408,7 +409,7 @@ textarea { resize: none; line-height: 1.6; }
 </div>
 
 <script>
-var VER = '9.8';
+var VER = '9.9';
 var STAGES = ['발굴','검토','협의','구조화','실행','클로징','완료','중단'];
 var ASTAGES = ['발굴','검토','협의','구조화','실행','클로징'];
 var TYPES = ['M&A','자금조달','부동산','IPO·상장','무역','엔터테인먼트','투자자문','법적분쟁','전략기획','마케팅','의료밸류체인','기타'];
@@ -437,6 +438,10 @@ function dLeft(s){ if(!s) return null; return Math.ceil((new Date(s+'T12:00:00')
 function fmtFee(n){ if(!n||isNaN(n)) return '미정'; n=parseInt(n); if(n>=100000000) return (n/100000000).toFixed(1).replace(/\.0$/,'')+'억'; if(n>=10000) return Math.round(n/10000)+'만'; return n.toLocaleString(); }
 function tclass(t){ var m={'M&A':'MA','자금조달':'fund','부동산':'re','IPO·상장':'ipo','무역':'trade','엔터테인먼트':'ent','투자자문':'fund','법적분쟁':'MA','전략기획':'ipo','마케팅':'ent','의료밸류체인':'re','기타':'etc'}; return 't-'+(m[t]||'etc'); }
 var CATS=['important','normal','hold','drop','closing'];
+/* 알렉스 탭: 관련자에 '알렉스'가 연결된 진행 중(중요·일반) 딜 */
+function alexId(){ var p=DB.people.find(function(x){ return (x.name||'').trim()==='알렉스'; }); return p?p.id:null; }
+function isAlex(d){ var a=alexId(); return !!a&&(d.personIds||[]).indexOf(a)>=0; }
+function isActive(d){ var c=d.category||'important'; return c==='important'||c==='normal'; }
 var CATN={important:'⭐ 중요',normal:'일반',hold:'보류',drop:'폐기',closing:'✅ 클로징'};
 function catColor(c){ return {important:'#d4a84b',normal:'#60b8f8',hold:'#9098b0',drop:'#e06868',closing:'#40c888'}[c||'important']||'#6070a0'; }
 function sdotColor(s){ var m={'발굴':'#9898e8','검토':'#60b8f8','협의':'#d8b848','구조화':'#c868e8','실행':'#40c888','클로징':'#d4a84b','완료':'#50c080','중단':'#e06868'}; return m[s]||'#6070a0'; }
@@ -579,7 +584,7 @@ function switchTab(tab){
 var curProcCat = 'hold';
 function setCat(cat){
   curCat=cat;
-  document.querySelectorAll('.cat-tab').forEach(function(el,i){ el.classList.toggle('on',['important','normal','process'][i]===cat); });
+  document.querySelectorAll('.cat-tab').forEach(function(el,i){ el.classList.toggle('on',['important','normal','alex','process'][i]===cat); });
   var pb=document.getElementById('process-bar');
   if(pb) pb.style.display=(cat==='process'?'block':'none');
   renderDeals();
@@ -666,11 +671,15 @@ function renderDeals(){
   var filterCat = curCat==='process' ? curProcCat : curCat;
   var dealQ=(window._dealSearchQ||'').trim().toLowerCase();
   var deals=DB.deals.filter(function(d){
-    if(!dealQ) return (d.category||'important')===filterCat;
+    if(!dealQ){
+      if(filterCat==='alex') return isActive(d)&&isAlex(d);
+      if(filterCat==='important'||filterCat==='normal') return (d.category||'important')===filterCat&&!isAlex(d);
+      return (d.category||'important')===filterCat;
+    }
     return dealQ.split(/\s+/).every(function(w){ return dealHay(d).includes(w); });
   });
-  deals.sort(function(a,b){ if(dealQ){ var ci=CATS.indexOf(a.category||'important')-CATS.indexOf(b.category||'important'); if(ci) return ci; } return (b.updatedAt||'')>(a.updatedAt||'')?1:(b.updatedAt||'')<(a.updatedAt||'')?-1:0; });
-  var _ico=filterCat==='important'?'⭐':filterCat==='normal'?'📋':filterCat==='hold'?'⏸':filterCat==='closing'?'✅':'🗑';
+  deals.sort(function(a,b){ if(dealQ||filterCat==='alex'){ var ci=CATS.indexOf(a.category||'important')-CATS.indexOf(b.category||'important'); if(ci) return ci; } return (b.updatedAt||'')>(a.updatedAt||'')?1:(b.updatedAt||'')<(a.updatedAt||'')?-1:0; });
+  var _ico=filterCat==='alex'?'👤':filterCat==='important'?'⭐':filterCat==='normal'?'📋':filterCat==='hold'?'⏸':filterCat==='closing'?'✅':'🗑';
   var searchBar='<div style="padding:10px 14px 4px"><div style="display:flex;align-items:center;background:#fff;border-radius:12px;border:1px solid #dce4f0;padding:8px 12px;gap:8px"><span style="color:#8090b0;font-size:16px">🔍</span><input id="deal-search-bar" value="'+(window._dealSearchQ||'')+'" placeholder="전체 딜 검색 (이름·메모·기록·관련자)" oninput="window._dealSearchQ=this.value;renderDeals();var e=document.getElementById(\'deal-search-bar\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}" style="border:none;outline:none;flex:1;font-size:15px;color:#1a2340;background:transparent">'+(window._dealSearchQ?'<button onclick="window._dealSearchQ=\'\';renderDeals()" style="background:none;border:none;color:#8090b0;font-size:18px;cursor:pointer;padding:0">✕</button>':'')+'</div></div>';
   if(!deals.length){
     document.getElementById('page-deals').innerHTML=searchBar+'<div class="empty"><div class="empty-icon">'+_ico+'</div><p>'+(window._dealSearchQ?'"'+window._dealSearchQ+'" 검색 결과 없음':'딜이 없습니다<br>+ 버튼으로 추가하세요')+'</p></div>';
@@ -691,7 +700,7 @@ function renderDeals(){
     html+='<div class="dcard" onclick="openDeal(\''+d.id+'\')" style="border-left-color:'+catColor(d.category)+'">';
     html+='<div class="dc-main">';
     html+='<div class="dc-top"><div class="dc-name">'+esc(d.name)+'</div>'+(feeStr?'<div class="dc-fee">'+feeStr+'</div>':'')+'</div>';
-    html+='<div class="dc-sub">'+(dealQ?'<span class="dc-cat" style="color:'+catColor(d.category)+'">'+CATN[d.category||'important']+'</span>'+(subParts.length?' · ':''):'')+subParts.join(' · ')+'</div>';
+    html+='<div class="dc-sub">'+((dealQ||filterCat==='alex')?'<span class="dc-cat" style="color:'+catColor(d.category)+'">'+CATN[d.category||'important']+'</span>'+(subParts.length?' · ':''):'')+subParts.join(' · ')+'</div>';
     if(d.memo) html+='<div class="dc-line dc-memo">📌 '+esc(d.memo.split('\n')[0])+'</div>';
     if(nextAct) html+='<div class="dc-line">→ '+esc(nextAct.title)+'</div>';
     html+='</div>';
@@ -1480,6 +1489,7 @@ function dealFormHTML(d){
   for(var i=0;i<cv.length;i++) co+='<option value="'+cv[i]+'"'+(d&&(d.category||'important')===cv[i]?' selected':'')+'>'+cn[i]+'</option>';
   return '<label>딜명 *</label><input id="fn" value="'+(d?d.name:'')+'" placeholder="딜 이름">'+
     '<label>분류</label><select id="fcat">'+co+'</select>'+
+    (alexId()?'<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="falex" style="width:auto;margin:0"'+(d?(isAlex(d)?' checked':''):(curCat==='alex'?' checked':''))+'> 👤 알렉스 프로젝트 (관련자에 알렉스 연결)</label>':'')+
     '<label>타입</label><select id="ft">'+to+'</select>'+
     '<label>예상 성공보수</label>'+'<div style="display:flex;gap:8px;margin-bottom:14px">'+'<select id="fcur" style="width:95px;flex-shrink:0">'+'<option value="KRW"'+(d&&d.currency==="KRW"?" selected":(!d||!d.currency)?" selected":"")+'>\u20a9 \uc6d0</option>'+'<option value="CNY"'+(d&&d.currency==="CNY"?" selected":"")+'>\u00a5 \uc704\uc548</option>'+'<option value="USD"'+(d&&d.currency==="USD"?" selected":"")+'>$ \ub2ec\ub7ec</option>'+'</select>'+'<input id="ff" type="text" inputmode="numeric" value="'+(d&&d.fee?parseInt(d.fee).toLocaleString():"")+' " placeholder="1,000,000" oninput="fmtInput(this)">'+'</div>'+
     '<label>국가/지역</label><input id="fc" value="'+(d&&d.country?d.country:'')+'" placeholder="한국, 중국...">'+
@@ -1490,12 +1500,13 @@ function dealFormHTML(d){
     '<label>📁 구글 드라이브 폴더 주소</label><input id="fddrive" value="'+(d&&d.driveLink?d.driveLink:'')+'" placeholder="https://drive.google.com/drive/folders/...">'+
     '<label>👤 연락 담당자</label><input id="fdcontact" value="'+(d&&d.contact?d.contact:'')+'" placeholder="홍길동 / +82-10-1234-5678 / WeChat">';
 }
+function setAlexLink(d){ var cb=document.getElementById('falex'), a=alexId(); if(!cb||!a) return; if(!d.personIds) d.personIds=[]; var i=d.personIds.indexOf(a); if(cb.checked&&i<0) d.personIds.push(a); else if(!cb.checked&&i>=0) d.personIds.splice(i,1); }
 function showAddDealForm(){ showModal('새 딜 추가',dealFormHTML(null),[{label:'추가',fn:'saveDeal(false)'},{label:'취소',fn:'closeModal()',g:true}]); }
 function openEditDeal(){ var d=DB.deals.find(function(x){ return x.id===curDeal; }); if(!d) return; showModal('딜 수정',dealFormHTML(d),[{label:'저장',fn:'saveDeal(true)'},{label:'취소',fn:'closeModal()',g:true}]); }
 function saveDeal(isEdit){
   var el=document.getElementById('fn'); var name=el?el.value.trim():''; if(!name||name==='딜 이름'){ alert('딜명을 입력하세요'); return; }
-  if(isEdit){ var d=DB.deals.find(function(x){ return x.id===curDeal; }); if(!d) return; d.name=name; d.category=document.getElementById('fcat').value; d.type=document.getElementById('ft').value; d.fee=document.getElementById('ff').value.replace(/[^0-9]/g,''); d.currency=document.getElementById('fcur').value; d.country=document.getElementById('fc').value; d.desc=document.getElementById('fd').value; d.memo=(document.getElementById('fdmemo').value||'').trim(); d.link=(document.getElementById('fdlink').value||'').trim(); d.linkLabel=(document.getElementById('fdlinklabel').value||'').trim(); d.contact=(document.getElementById('fdcontact').value||'').trim(); d.driveLink=(document.getElementById('fddrive').value||'').trim(); d.updatedAt=today(); queueDrive(d); }
-  else { DB.deals.push({id:uid(),name:name,category:document.getElementById('fcat').value,type:document.getElementById('ft').value,stage:'',fee:document.getElementById('ff').value.replace(/[^0-9]/g,''), currency:document.getElementById('fcur').value,country:document.getElementById('fc').value,desc:document.getElementById('fd').value,memo:(document.getElementById('fdmemo').value||'').trim(),progress:[],link:(document.getElementById('fdlink').value||'').trim(),linkLabel:(document.getElementById('fdlinklabel').value||'').trim(),contact:(document.getElementById('fdcontact').value||'').trim(),driveLink:(document.getElementById('fddrive').value||'').trim(),personIds:[],actions:[],timeline:[],docs:[],research:[],stageHistory:[],createdAt:today(),updatedAt:today()}); queueDrive(DB.deals[DB.deals.length-1]); }
+  if(isEdit){ var d=DB.deals.find(function(x){ return x.id===curDeal; }); if(!d) return; d.name=name; d.category=document.getElementById('fcat').value; d.type=document.getElementById('ft').value; d.fee=document.getElementById('ff').value.replace(/[^0-9]/g,''); d.currency=document.getElementById('fcur').value; d.country=document.getElementById('fc').value; d.desc=document.getElementById('fd').value; d.memo=(document.getElementById('fdmemo').value||'').trim(); d.link=(document.getElementById('fdlink').value||'').trim(); d.linkLabel=(document.getElementById('fdlinklabel').value||'').trim(); d.contact=(document.getElementById('fdcontact').value||'').trim(); d.driveLink=(document.getElementById('fddrive').value||'').trim(); setAlexLink(d); d.updatedAt=today(); queueDrive(d); }
+  else { DB.deals.push({id:uid(),name:name,category:document.getElementById('fcat').value,type:document.getElementById('ft').value,stage:'',fee:document.getElementById('ff').value.replace(/[^0-9]/g,''), currency:document.getElementById('fcur').value,country:document.getElementById('fc').value,desc:document.getElementById('fd').value,memo:(document.getElementById('fdmemo').value||'').trim(),progress:[],link:(document.getElementById('fdlink').value||'').trim(),linkLabel:(document.getElementById('fdlinklabel').value||'').trim(),contact:(document.getElementById('fdcontact').value||'').trim(),driveLink:(document.getElementById('fddrive').value||'').trim(),personIds:[],actions:[],timeline:[],docs:[],research:[],stageHistory:[],createdAt:today(),updatedAt:today()}); setAlexLink(DB.deals[DB.deals.length-1]); queueDrive(DB.deals[DB.deals.length-1]); }
   save(); closeModal(); switchTab(curTab); if(isEdit) renderDetail();
 }
 
