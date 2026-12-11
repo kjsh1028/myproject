@@ -332,6 +332,13 @@ textarea { resize: none; line-height: 1.6; }
     </div>
   </div>
 
+  <div id="alex-bar" style="display:none;background:#e8ecf5;border-bottom:1px solid #d0d8ec;flex-shrink:0">
+    <div style="display:flex">
+      <div class="alex-tab" onclick="setAlexCat('active')" style="flex:1;padding:10px 4px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid #2c3e6b;color:#2c3e6b">진행 중</div>
+      <div class="alex-tab" onclick="setAlexCat('hold')" style="flex:1;padding:10px 4px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:#8090b0">보류</div>
+    </div>
+  </div>
+
   <!-- PAGES -->
   <div id="pages">
     <div class="page active" id="page-deals"></div>
@@ -409,7 +416,7 @@ textarea { resize: none; line-height: 1.6; }
 </div>
 
 <script>
-var VER = '9.9';
+var VER = '9.10';
 var STAGES = ['발굴','검토','협의','구조화','실행','클로징','완료','중단'];
 var ASTAGES = ['발굴','검토','협의','구조화','실행','클로징'];
 var TYPES = ['M&A','자금조달','부동산','IPO·상장','무역','엔터테인먼트','투자자문','법적분쟁','전략기획','마케팅','의료밸류체인','기타'];
@@ -438,9 +445,13 @@ function dLeft(s){ if(!s) return null; return Math.ceil((new Date(s+'T12:00:00')
 function fmtFee(n){ if(!n||isNaN(n)) return '미정'; n=parseInt(n); if(n>=100000000) return (n/100000000).toFixed(1).replace(/\.0$/,'')+'억'; if(n>=10000) return Math.round(n/10000)+'만'; return n.toLocaleString(); }
 function tclass(t){ var m={'M&A':'MA','자금조달':'fund','부동산':'re','IPO·상장':'ipo','무역':'trade','엔터테인먼트':'ent','투자자문':'fund','법적분쟁':'MA','전략기획':'ipo','마케팅':'ent','의료밸류체인':'re','기타':'etc'}; return 't-'+(m[t]||'etc'); }
 var CATS=['important','normal','hold','drop','closing'];
-/* 알렉스 탭: 관련자에 '알렉스'가 연결된 진행 중(중요·일반) 딜 */
+/* 알렉스 탭: 관련자에 '알렉스' 또는 '보스코…'가 연결된 딜 (진행 중·보류 하위 탭) */
 function alexId(){ var p=DB.people.find(function(x){ return (x.name||'').trim()==='알렉스'; }); return p?p.id:null; }
-function isAlex(d){ var a=alexId(); return !!a&&(d.personIds||[]).indexOf(a)>=0; }
+function alexGroupIds(){ return DB.people.filter(function(x){ var n=(x.name||'').trim(); return n==='알렉스'||n.indexOf('보스코')===0; }).map(function(x){ return x.id; }); }
+function isAlex(d){ var g=alexGroupIds(); return (d.personIds||[]).some(function(id){ return g.indexOf(id)>=0; }); }
+function isAlexOnly(d){ var a=alexId(); return !!a&&(d.personIds||[]).indexOf(a)>=0; }
+var curAlexCat='active';
+function setAlexCat(c){ curAlexCat=c; document.querySelectorAll('.alex-tab').forEach(function(el,i){ var on=['active','hold'][i]===c; el.style.borderBottomColor=on?'#2c3e6b':'transparent'; el.style.color=on?'#2c3e6b':'#8090b0'; el.style.fontWeight=on?'600':'500'; }); renderDeals(); }
 function isActive(d){ var c=d.category||'important'; return c==='important'||c==='normal'; }
 var CATN={important:'⭐ 중요',normal:'일반',hold:'보류',drop:'폐기',closing:'✅ 클로징'};
 function catColor(c){ return {important:'#d4a84b',normal:'#60b8f8',hold:'#9098b0',drop:'#e06868',closing:'#40c888'}[c||'important']||'#6070a0'; }
@@ -573,6 +584,7 @@ function switchTab(tab){
   var tabIdx={'deals':0,'todo':1,'people':2,'dash':3};
   if(tabIdx[tab]!==undefined) btns[tabIdx[tab]].classList.add('on');
   document.getElementById('cat-bar').style.display=(tab==='deals'?'flex':'none');
+  var _ab=document.getElementById('alex-bar'); if(_ab) _ab.style.display=(tab==='deals'&&curCat==='alex'?'block':'none');
   document.getElementById('fab').style.display=(tab==='deals'||tab==='people'||tab==='todo'?'flex':'none');
   if(tab==='deals') renderDeals();
   else if(tab==='todo') renderTodo();
@@ -587,6 +599,8 @@ function setCat(cat){
   document.querySelectorAll('.cat-tab').forEach(function(el,i){ el.classList.toggle('on',['important','normal','alex','process'][i]===cat); });
   var pb=document.getElementById('process-bar');
   if(pb) pb.style.display=(cat==='process'?'block':'none');
+  var ab=document.getElementById('alex-bar');
+  if(ab) ab.style.display=(cat==='alex'?'block':'none');
   renderDeals();
 }
 function setProcCat(cat){
@@ -672,8 +686,8 @@ function renderDeals(){
   var dealQ=(window._dealSearchQ||'').trim().toLowerCase();
   var deals=DB.deals.filter(function(d){
     if(!dealQ){
-      if(filterCat==='alex') return isActive(d)&&isAlex(d);
-      if(filterCat==='important'||filterCat==='normal') return (d.category||'important')===filterCat&&!isAlex(d);
+      if(filterCat==='alex') return isAlex(d)&&(curAlexCat==='hold'?(d.category==='hold'):isActive(d));
+      if(filterCat==='important'||filterCat==='normal'||filterCat==='hold') return (d.category||'important')===filterCat&&!isAlex(d);
       return (d.category||'important')===filterCat;
     }
     return dealQ.split(/\s+/).every(function(w){ return dealHay(d).includes(w); });
@@ -1489,7 +1503,7 @@ function dealFormHTML(d){
   for(var i=0;i<cv.length;i++) co+='<option value="'+cv[i]+'"'+(d&&(d.category||'important')===cv[i]?' selected':'')+'>'+cn[i]+'</option>';
   return '<label>딜명 *</label><input id="fn" value="'+(d?d.name:'')+'" placeholder="딜 이름">'+
     '<label>분류</label><select id="fcat">'+co+'</select>'+
-    (alexId()?'<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="falex" style="width:auto;margin:0"'+(d?(isAlex(d)?' checked':''):(curCat==='alex'?' checked':''))+'> 👤 알렉스 프로젝트 (관련자에 알렉스 연결)</label>':'')+
+    (alexId()?'<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="falex" style="width:auto;margin:0"'+(d?(isAlexOnly(d)?' checked':''):(curCat==='alex'?' checked':''))+'> 👤 알렉스 프로젝트 (관련자에 알렉스 연결)</label>':'')+
     '<label>타입</label><select id="ft">'+to+'</select>'+
     '<label>예상 성공보수</label>'+'<div style="display:flex;gap:8px;margin-bottom:14px">'+'<select id="fcur" style="width:95px;flex-shrink:0">'+'<option value="KRW"'+(d&&d.currency==="KRW"?" selected":(!d||!d.currency)?" selected":"")+'>\u20a9 \uc6d0</option>'+'<option value="CNY"'+(d&&d.currency==="CNY"?" selected":"")+'>\u00a5 \uc704\uc548</option>'+'<option value="USD"'+(d&&d.currency==="USD"?" selected":"")+'>$ \ub2ec\ub7ec</option>'+'</select>'+'<input id="ff" type="text" inputmode="numeric" value="'+(d&&d.fee?parseInt(d.fee).toLocaleString():"")+' " placeholder="1,000,000" oninput="fmtInput(this)">'+'</div>'+
     '<label>국가/지역</label><input id="fc" value="'+(d&&d.country?d.country:'')+'" placeholder="한국, 중국...">'+
