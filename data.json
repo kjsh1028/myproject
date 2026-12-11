@@ -931,7 +931,7 @@
     {
       "id": "munubv95ftn",
       "name": "모다모다 투자 유치",
-      "category": "important",
+      "category": "normal",
       "type": "M&A",
       "stage": "발굴",
       "fee": "",
@@ -948,7 +948,7 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-09-30",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-11",
       "driveLink": "https://drive.google.com/drive/folders/10lRqNEyjDMoatAcMoYIKbjbB65LmOzDG",
       "progress": []
     },
