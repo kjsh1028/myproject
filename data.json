@@ -838,7 +838,7 @@
     {
       "id": "msbfk4c69p9",
       "name": "아시아장학회 결성",
-      "category": "important",
+      "category": "normal",
       "type": "의료밸류체인",
       "stage": "발굴",
       "fee": "",
@@ -870,7 +870,7 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-08-02",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-11",
       "driveLink": "https://drive.google.com/drive/folders/1_n62iZLbk3u2gwjIXHHui9e5KmIvdv-X",
       "progress": []
     },
