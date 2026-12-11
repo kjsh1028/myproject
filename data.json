@@ -560,7 +560,7 @@
     {
       "id": "mqlobezusft",
       "name": "정상훈 개인 일",
-      "category": "normal",
+      "category": "important",
       "type": "기타",
       "stage": "실행",
       "fee": "",
@@ -659,7 +659,7 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-20",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-11",
       "driveLink": "https://drive.google.com/drive/folders/1r2v5TqasVJbXzRTRkakvDKLPqdepZd8_",
       "progress": []
     },
