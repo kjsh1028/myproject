@@ -1035,7 +1035,7 @@
     {
       "id": "mwzlh7qct6y",
       "name": "KLB 한국 자회사 전직 임원 고소·손해배상·청산 (上海可比 본사)",
-      "category": "important",
+      "category": "normal",
       "type": "법적분쟁",
       "stage": "실행",
       "fee": "",
@@ -1051,7 +1051,7 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-11-28",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-11",
       "progress": []
     },
     {
