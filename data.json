@@ -1045,6 +1045,28 @@
       "createdAt": "2026-11-28",
       "updatedAt": "2026-11-28",
       "progress": []
+    },
+    {
+      "id": "mxix3pgkwqz",
+      "name": "황동욱 한약 공장 프로젝트",
+      "category": "important",
+      "type": "무역",
+      "stage": "",
+      "fee": "",
+      "currency": "KRW",
+      "country": "중국",
+      "desc": "황동욱(해운대고 후배) 친구의 중국 한약(중약 음편) 공장 관련 프로젝트. 2023.3~4 공장 동영상·상해 康桥中药 자료, 한약재 수입절차·식약처 가이드라인, 삼홍건재약업사·본초마루 자료 보관. 구체 구조(수입·투자·협력)는 확인 필요.",
+      "contact": "황동욱",
+      "driveLink": "https://drive.google.com/drive/folders/1gqTZW8-wgDH5hRDeiCX1UC6QhShmm6_t",
+      "personIds": [],
+      "actions": [],
+      "timeline": [],
+      "docs": [],
+      "research": [],
+      "stageHistory": [],
+      "progress": [],
+      "createdAt": "2026-12-11",
+      "updatedAt": "2026-12-11"
     }
   ],
   "people": [
