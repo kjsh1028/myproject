@@ -272,14 +272,14 @@
     },
     {
       "id": "mqbxc8yyzj3",
-      "name": "장형식 엔터테인먼트",
-      "category": "normal",
+      "name": "장형식 엔터테인먼트 (씨디이파트너스·더엔터·에이치뮤직)",
+      "category": "important",
       "type": "엔터테인먼트",
       "stage": "발굴",
       "fee": "",
       "currency": "KRW",
-      "country": "",
-      "desc": "",
+      "country": "한국",
+      "desc": "장형식(친한 동생) 엔터 사업. 정상훈은 씨디이파트너스(주) 주주·등기이사. CDE가 보유한 더엔터테인먼트 보통주 5,000주(약 27.6%)를 김강효에게 1주당 1원(총 5,000원)에 양도하는 2026.12.16 이사회 의사록(3명본·2명본, 정상훈 날인) 수령. 근거: 2026.2.27 부속합의서·2026.12.18 2차 부속합의서(거래종결 12.18 예정), 에이치뮤직엔터테인먼트 주식 상증법 평가액 0원 평가서. 부속합의서·평가서·SPA 미수령.",
       "personIds": [
         "mqbxcis0vhg"
       ],
@@ -289,9 +289,19 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-13",
-      "updatedAt": "2026-11-28",
-      "driveLink": "https://drive.google.com/drive/folders/1S7AUiK0CayYibTK9WKKVORumXNUoL7jk",
-      "progress": []
+      "updatedAt": "2026-12-15",
+      "driveLink": "https://drive.google.com/drive/folders/104n44jCQlg1hay592ncQbxFY22qHQAz-",
+      "progress": [
+        {
+          "id": "mqbxp261215a",
+          "date": "2026-12-15",
+          "content": "CDE 이사회 의사록(더엔터 주식 김강효 양도, 2026.12.16) 2종 수령·드라이브 저장, 관련 폴더를 10_당사자별/장형식 폴더로 통합 정리",
+          "next": "부속합의서(2.27)·2차 부속합의서·평가서·SPA 받기, 의사록 판본(출석 2명/3명) 확정, 12.18 거래종결 확인",
+          "status": "진행중",
+          "by": "Claude"
+        }
+      ],
+      "contact": "장형식"
     },
     {
       "id": "mqbxdjxuibn",
