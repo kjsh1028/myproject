@@ -746,7 +746,7 @@
           "due": "2026-07-24",
           "note": "",
           "done": true,
-          "driveLink": "https://drive.google.com/drive/folders/1b_JWP4M0HUGLWEpkUxaRvBXjZJzY31ye",
+          "driveLink": "https://drive.google.com/drive/folders/1-k9KnC_Q5dSAdVBmvWSFuO_Ez_Hiof1e",
           "images": [],
           "doneAt": "2026-07-26"
         },
@@ -761,16 +761,23 @@
       "timeline": [],
       "docs": [
         {
+          "id": "hy20261217",
+          "name": "261217 조합설립인가필증(광진구청)",
+          "url": "https://drive.google.com/file/d/1izfc2ZVLKdWhauX_OGt-aTmcw-9IMoxi/view",
+          "docType": "기타",
+          "type": "link"
+        },
+        {
           "id": "mro79gnjdf4",
           "name": "관련 문서",
-          "url": "https://drive.google.com/drive/folders/1b_JWP4M0HUGLWEpkUxaRvBXjZJzY31ye",
+          "url": "https://drive.google.com/drive/folders/1-k9KnC_Q5dSAdVBmvWSFuO_Ez_Hiof1e",
           "docType": "보고서",
           "type": "link"
         },
         {
           "id": "mro79r3u2ma",
           "name": "관련 문서",
-          "url": "https://drive.google.com/drive/folders/1b_JWP4M0HUGLWEpkUxaRvBXjZJzY31ye",
+          "url": "https://drive.google.com/drive/folders/1-k9KnC_Q5dSAdVBmvWSFuO_Ez_Hiof1e",
           "docType": "NDA",
           "type": "link"
         }
@@ -778,12 +785,21 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-07-17",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-17",
       "link": "",
       "linkLabel": "",
       "contact": "",
-      "driveLink": "https://drive.google.com/drive/folders/1SYW0M3lhJbL7K9x_NnqcfeUPwaH17t0o",
-      "progress": []
+      "driveLink": "https://drive.google.com/drive/folders/1-k9KnC_Q5dSAdVBmvWSFuO_Ez_Hiof1e",
+      "progress": [
+        {
+          "id": "hy20261217p",
+          "date": "2026-12-17",
+          "content": "광진구청장 「화양동 그랜드파크 지역주택조합」 설립인가(인가번호 2026-주거사업과-주택조합설립인가-1, 조합원 294명). 인가필증을 드라이브 통합관리 폴더 06_인허가·공문에 저장. 드라이브 링크를 휴지통에 있던 옛 폴더에서 통합관리 폴더로 교체.",
+          "next": "인가 조건(부관) 유무, PF 개시 시점·분담금 규모 확인",
+          "status": "진행",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mrodkshzn9h",
