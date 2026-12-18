@@ -12,6 +12,7 @@
  * 3) 드라이브 정리 작업함: 매일 새벽 4시 15분(상해 시간)에 GitHub의 tools/drive-ops.json을 읽어,
  *    아직 안 한 작업(폴더 만들기·옮기기·이름 바꾸기·휴지통)을 실행한다. 바로 반영하려면 runDriveOps를 직접 실행.
  *    휴지통은 30일 안에 되살릴 수 있고, 영구 삭제는 하지 않는다.
+ * 4) 문서 탭: 앱이 op=list(폴더 파일 목록)·op=tag(최신본·보냄·받음 표시)를 부른다. 본인 소유 폴더·파일만.
  *
  * 설치 순서 (LegalTrack 드라이브 연동과 같은 방식, 별도 Apps Script 프로젝트로 만든다)
  *  ① script.google.com → 새 프로젝트 → 이 파일 내용을 붙여 넣고 저장
@@ -72,6 +73,8 @@ function getKey_() {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.key !== getKey_()) return json_({ error: '키가 맞지 않습니다' });
+  if (p.op === 'list') return json_(listFolder_(p.folder));
+  if (p.op === 'tag') return json_(tagFile_(p.file, p.tag, p.note));
   const want = {};
   String(p.items || '').split(',').filter(Boolean).forEach(it => {
     const [folderId, flag] = it.split(':');
@@ -292,4 +295,66 @@ function doOp_(o, me) {
     return ['휴지통', o.id + ' ' + before, '30일 안에 되살릴 수 있음'];
   }
   return ['건너뜀', o.id, '알 수 없는 작업: ' + o.op];
+}
+
+/* ── 4) 앱 「문서」 탭 (v9.11, LegalTrack과 같은 방식) ──
+ * op=list : 딜 폴더의 파일 목록(하위 4단계, 400건까지, 「구버전」「송수신 기록」 폴더 제외)
+ * op=tag  : 파일 「설명」 첫 줄에 「#최신본|#보냄|#받음 · 날짜 · 메모」 표시를 붙이거나 뺀다
+ * 안전장치: 본인 소유 폴더·파일만 읽고 표시한다. 파일 내용·위치는 바꾸지 않는다. */
+const DOC_TAGS = ['최신본', '보냄', '받음'];
+const DOC_TAG_LINE = /^#(최신본|보냄|받음)[^\n]*\n?/;
+const DOC_SKIP = /구버전|송수신 기록/;
+
+function mine_(item) {
+  const o = item.getOwner();
+  return !!o && o.getEmail() === Session.getEffectiveUser().getEmail();
+}
+
+function listFolder_(id) {
+  id = folderIdOf_(id) || id;
+  if (!id || !/^[\w-]+$/.test(id)) return { error: '폴더 주소가 없습니다' };
+  let root;
+  try { root = DriveApp.getFolderById(id); } catch (e) { return { error: '폴더를 열 수 없습니다' }; }
+  if (root.isTrashed()) return { error: '휴지통에 있는 폴더입니다' };
+  if (!mine_(root)) return { error: '본인 소유가 아닌 폴더는 읽지 않습니다' };
+  const files = [], MAX = 400;
+  let skipped = 0;
+  (function walk(folder, path, depth) {
+    const fs = folder.getFiles();
+    while (fs.hasNext() && files.length < MAX) {
+      const f = fs.next();
+      if (f.isTrashed()) continue;
+      files.push({ id: f.getId(), name: f.getName(), url: f.getUrl(), path: path,
+        mod: Utilities.formatDate(f.getLastUpdated(), 'Asia/Seoul', 'yyyy-MM-dd'),
+        mime: f.getMimeType(), desc: String(f.getDescription() || '').slice(0, 300) });
+    }
+    if (depth >= 4) return;
+    const ds = folder.getFolders();
+    while (ds.hasNext() && files.length < MAX) {
+      const d = ds.next();
+      if (d.isTrashed()) continue;
+      if (DOC_SKIP.test(d.getName())) { skipped++; continue; }
+      walk(d, path ? path + ' / ' + d.getName() : d.getName(), depth + 1);
+    }
+  })(root, '', 0);
+  return { ok: true, folder: root.getName(), url: root.getUrl(), files: files, skipped: skipped, more: files.length >= MAX };
+}
+
+function tagFile_(id, tag, note) {
+  if (!id || !/^[\w-]+$/.test(id)) return { error: '파일 ID가 없습니다' };
+  if (tag !== '없음' && DOC_TAGS.indexOf(tag) < 0) return { error: '알 수 없는 표시: ' + tag };
+  let f;
+  try { f = DriveApp.getFileById(id); } catch (e) { return { error: '파일을 열 수 없습니다' }; }
+  if (f.isTrashed()) return { error: '휴지통에 있는 파일입니다' };
+  if (!mine_(f)) return { error: '본인 소유가 아닌 파일은 바꾸지 않습니다' };
+  const rest = String(f.getDescription() || '').replace(DOC_TAG_LINE, '');
+  let line = '';
+  if (tag !== '없음') {
+    const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+    note = String(note || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 120);
+    line = '#' + tag + ' · ' + (/^\d{4}-\d{2}-\d{2}/.test(note) ? note : today + (note ? ' · ' + note : ''));
+  }
+  const desc = line ? line + (rest ? '\n' + rest : '') : rest;
+  f.setDescription(desc);
+  return { ok: true, tagged: tag, id: id, desc: desc };
 }
