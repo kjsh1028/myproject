@@ -19,7 +19,7 @@
 ## 드라이브 연동 (`tools/drive-sync.gs`, Apps Script)
 - 진행 중 딜(분류 중요·일반)의 폴더 바로가기를 「01_현재 검토 중 프로젝트」에 자동으로 넣고 뺀다(앱 즉시 호출 + 매일 점검). 폴더 자체는 옮기지 않는다.
 - Claude의 드라이브 커넥터는 Claude가 만들지 않은 항목을 옮기거나 지울 수 없다 → **드라이브 정리 작업함** 사용: `tools/drive-ops.json`의 `ops`에 작업을 추가하면 `runDriveOps`가 매일 1회(상해 04:15 = 한국 05:15) 실행한다. 급하면 사용자가 편집기에서 `runDriveOps` 직접 실행.
-  - 작업 형식: `{"id","op":"mkdir","parent","name"}`, `{"id","op":"move","target","to","name"?}`, `{"id","op":"rename","target","name"}`, `{"id","op":"trash","target"}`. `note`는 설명용.
+  - 작업 형식: `{"id","op":"mkdir","parent","name"}`, `{"id","op":"move","target","to","name"?}`, `{"id","op":"rename","target","name"}`, `{"id","op":"trash","target"}`, `{"id","op":"tag","target","tag":"최신본|보냄|받음|없음","note"?}`(파일 설명 첫 줄 표시, 본인 소유만). `note`는 설명용.
   - `id`는 한 번 실행되면 다시 실행되지 않으므로 새 작업에는 새 id를 쓴다. 기존 항목은 지우지 않는다.
   - 휴지통만 허용(영구 삭제 없음), 본인 소유 항목만 처리. 휴지통 작업 전 대상 폴더를 다시 조회해 확인한다.
   - 결과는 드라이브 시트 「_My Project 동기화 기록」(1oh3U5cibYT0SrtdTjTxE5fTEK2qM1SNPIaCtTUWV86o)에 남는다.

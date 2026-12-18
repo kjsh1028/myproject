@@ -290,6 +290,10 @@ function doOp_(o, me) {
     t.setName(o.name);
     return ['이름 변경', o.id + ' ' + before, '→ ' + o.name];
   }
+  if (o.op === 'tag') {  // 문서 표시(#최신본·#보냄·#받음) — LegalTrack 작업함과 같은 형식
+    const r = tagFile_(o.target, o.tag, o.note);
+    return r.error ? ['건너뜀', o.id + ' 표시', r.error] : ['표시', o.id + ' ' + before, '#' + o.tag + (o.note ? ' · ' + o.note : '')];
+  }
   if (o.op === 'trash') {
     t.setTrashed(true);
     return ['휴지통', o.id + ' ' + before, '30일 안에 되살릴 수 있음'];
