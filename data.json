@@ -1254,7 +1254,8 @@
           "title": "황동욱 중문 이름(한자) 확인 → 중문 메모·사업계획서의 \"Hwang Dongwook\" 교체",
           "due": "2026-12-23",
           "note": "12/16 중문본에 로마자로 임시 표기",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-19"
         },
         {
           "id": "mxu9r4sg6xx",
