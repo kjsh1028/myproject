@@ -104,9 +104,10 @@
           "title": "쉬린동 시아루 은행 계좌 변경",
           "due": "2026-07-07",
           "note": "",
-          "done": false,
+          "done": true,
           "driveLink": "",
-          "images": []
+          "images": [],
+          "doneAt": "2026-12-19"
         },
         {
           "id": "mqkch2fkorq",
@@ -143,7 +144,7 @@
         }
       ],
       "createdAt": "2026-06-13",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1CZKHZKkgmmorKeZ7tSpfsflnT-Yb2SbE",
       "progress": []
     },
@@ -817,9 +818,10 @@
           "title": "일본 법인 설립 알아보기",
           "due": "2026-07-21",
           "note": "",
-          "done": false,
+          "done": true,
           "driveLink": "",
-          "images": []
+          "images": [],
+          "doneAt": "2026-12-19"
         }
       ],
       "timeline": [],
@@ -833,7 +835,7 @@
         }
       ],
       "createdAt": "2026-07-17",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/15-3Kd7PgCvzgTmWDu5ofUfgfg9gLxqTN",
       "progress": []
     },
