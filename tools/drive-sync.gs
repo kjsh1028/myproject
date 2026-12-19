@@ -13,6 +13,7 @@
  *    아직 안 한 작업(폴더 만들기·옮기기·이름 바꾸기·휴지통)을 실행한다. 바로 반영하려면 runDriveOps를 직접 실행.
  *    휴지통은 30일 안에 되살릴 수 있고, 영구 삭제는 하지 않는다.
  * 4) 문서 탭: 앱이 op=list(폴더 파일 목록)·op=tag(최신본·보냄·받음 표시)를 부른다. 본인 소유 폴더·파일만.
+ * 5) 문서 색인: runDriveOps 뒤 진행 중 딜 폴더의 파일 목록을 기록 시트 「문서 색인」 탭에 쓴다(Claude가 읽어 최신본을 고름).
  *
  * 설치 순서 (LegalTrack 드라이브 연동과 같은 방식, 별도 Apps Script 프로젝트로 만든다)
  *  ① script.google.com → 새 프로젝트 → 이 파일 내용을 붙여 넣고 저장
@@ -262,6 +263,7 @@ function runDriveOps() {
   } finally {
     lock.releaseLock();
   }
+  try { exportDocIndex(); } catch (e) { log_([['오류', '문서 색인', e.message]]); }  // 작업 뒤 색인 새로 만들기
 }
 
 function item_(id) {
@@ -361,4 +363,58 @@ function tagFile_(id, tag, note) {
   const desc = line ? line + (rest ? '\n' + rest : '') : rest;
   f.setDescription(desc);
   return { ok: true, tagged: tag, id: id, desc: desc };
+}
+
+/* ── 5) 문서 색인: 진행 중 딜(중요·일반) 폴더의 파일 목록을 기록 시트 「문서 색인」 탭에 통째로 쓴다 ──
+ *  Claude가 이 탭을 읽어 문서별 최신본·보냄·받음을 고르고, 작업함(drive-ops.json)에 tag 작업으로 넣는다.
+ *  runDriveOps가 끝날 때마다 다시 만든다(매일 04:15). 바로 만들려면 exportDocIndex 직접 실행.
+ *  「구버전」·「송수신 기록」 폴더는 앱 문서 탭과 같이 건너뛴다. 읽기만 하고 아무것도 바꾸지 않는다. */
+function exportDocIndex() {
+  const res = UrlFetchApp.fetch(DATA_URL + '?t=' + Date.now(), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) { log_([['오류', '문서 색인', 'GitHub 데이터 읽기 실패: HTTP ' + res.getResponseCode()]]); return; }
+  const data = JSON.parse(res.getContentText('UTF-8'));
+  const deleted = data.deleted || [];
+  const me = Session.getEffectiveUser().getEmail();
+  const tz = 'Asia/Shanghai', MAX = 1500, started = Date.now();
+  const rows = [['딜ID', '딜', '파일ID', '파일명', '경로', '수정일시', '만든일시', '크기', '종류', '설명 첫 줄', '본인 소유']];
+  const done = {};
+  (data.deals || []).forEach(d => {
+    if (!isActive_(d) || deleted.indexOf(d.id) >= 0) return;
+    const fid = folderIdOf_(d.driveLink);
+    if (!fid || done[fid]) return;
+    done[fid] = true;
+    if (Date.now() - started > 300000) { rows.push([d.id, d.name, '', '(시간 한도로 건너뜀)', '', '', '', '', '', '', '']); return; }
+    let root;
+    try { root = DriveApp.getFolderById(fid); } catch (e) { rows.push([d.id, d.name, '', '(폴더를 열 수 없음)', '', '', '', '', '', '', '']); return; }
+    let n = 0;
+    (function walk(folder, path, depth) {
+      const fs = folder.getFiles();
+      while (fs.hasNext() && n < MAX) {
+        const f = fs.next();
+        if (f.isTrashed()) continue;
+        n++;
+        let own = '';
+        try { const o = f.getOwner(); own = o && o.getEmail() === me ? 'Y' : 'N'; } catch (e) { own = '?'; }
+        rows.push([d.id, d.name, f.getId(), f.getName(), path,
+          Utilities.formatDate(f.getLastUpdated(), tz, 'yyyy-MM-dd HH:mm'),
+          Utilities.formatDate(f.getDateCreated(), tz, 'yyyy-MM-dd HH:mm'),
+          f.getSize(), f.getMimeType(), String(f.getDescription() || '').split('\n')[0].slice(0, 200), own]);
+      }
+      if (depth >= 6) return;
+      const ds = folder.getFolders();
+      while (ds.hasNext() && n < MAX) {
+        const sub = ds.next();
+        if (sub.isTrashed() || DOC_SKIP.test(sub.getName())) continue;
+        walk(sub, path ? path + ' / ' + sub.getName() : sub.getName(), depth + 1);
+      }
+    })(root, '', 0);
+    if (n >= MAX) rows.push([d.id, d.name, '', '(파일이 ' + MAX + '건을 넘어 일부만 적음)', '', '', '', '', '', '', '']);
+  });
+  log_([]); // 기록 시트가 없으면 만든다
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('LOG_SHEET_ID'));
+  const sh = ss.getSheetByName('문서 색인') || ss.insertSheet('문서 색인', ss.getNumSheets());  // 맨 뒤에 둬서 기록 탭(첫 탭)을 밀어내지 않음
+  sh.clearContents();
+  sh.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+  sh.getRange(1, 12).setValue('만든 시각: ' + Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm'));
+  Logger.log('문서 색인 ' + (rows.length - 1) + '줄');
 }
