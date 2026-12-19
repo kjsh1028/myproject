@@ -146,7 +146,16 @@
       "createdAt": "2026-06-13",
       "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1CZKHZKkgmmorKeZ7tSpfsflnT-Yb2SbE",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxukslf1m",
+          "date": "2026-12-16",
+          "content": "서울중앙지법 2026가합5662 진행 중. 차회기일 2027. 3. 24. 14:10. 3월 준비서면은 조건성취 방해(대법원 98다42356) 중심으로 정리, 정중호 변호사에게 보낼 메신저 초안 ⑦-1~3 작성(발송 여부 미확인). [근거: 인계 메모 12/16 21:00]",
+          "next": "⑦ 발송 확인 → 문서제출신청서·석명 목록 초안 → 3월 준비서면 목차 갱신(2월 중순 초안, 3월 초 제출)",
+          "status": "진행중",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mqbwlhn857o",
@@ -167,9 +176,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-13",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1AOxIwtn_wbwPFNBUvAPQdHsht1JkoIT7",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksmr8e",
+          "date": "2026-07-05",
+          "content": "별도 진행 기록 없음. 폴더 최근 자료: 「重庆国际电影文化合作门户_战略提案-9」(7/5), Fast & Furious 충칭 파트너십 자료(6/30).",
+          "next": "현재 진행 여부 확인 필요",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mqbx8hti70v",
@@ -264,12 +282,21 @@
         }
       ],
       "createdAt": "2026-06-13",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-19",
       "link": "",
       "linkLabel": "",
       "contact": "",
       "driveLink": "https://drive.google.com/drive/folders/1A-H_jj96E-GVe_MwFX2Xslr8ydk9-fE1",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksnriu",
+          "date": "2026-09-02",
+          "content": "별도 진행 기록 없음. 폴더 최근 자료: 사진·캡처(9/2), 더원 오퍼 메시지 초안·Meridian Capital Offer memo(6/13).",
+          "next": "현재 진행 여부 확인 필요",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mqbxc8yyzj3",
@@ -364,9 +391,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-13",
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1mWrrdKVfmap0UdvAvM041RkyvQGZKkYO",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxukso5un",
+          "date": "2026-12-10",
+          "content": "杜雪(두 원장)이 급여 조건 불일치로 HYB 합류 결렬 통보 → 12/10 정상훈 위챗 회신 발송(결정 존중, 상해 복귀 후 만나자). 12/15 MedSource(康逸医疗) 응급의료 제품 카탈로그 정리. [근거: 00_강병환 이메일 기록부, _정리 기록]",
+          "next": "상해 복귀 후 杜雪 만남. HYB 발주 지연 원인인 한국 KGMP 등록 진행 상황 확인",
+          "status": "대기",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mqelmj0rmia",
@@ -422,9 +458,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-15",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1q06IpT90vByOFUx6TvVZFk4YYKVDh_Sd",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksp45j",
+          "date": "2026-06-09",
+          "content": "별도 진행 기록 없음. 폴더 최근 자료: 上海沫达沫达 工商内档(2026-06-08). 메모: 비용 인민폐 1만 원.",
+          "next": "청산 진행 단계 확인 필요",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mqfbkkv857n",
@@ -445,9 +490,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-15",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/194iQEDd4zK7i0v9LChzED3OREiLOiOIS",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksqzql",
+          "date": "2026-09-05",
+          "content": "별도 진행 기록 없음. 폴더 최근 자료: 추가 사진(862~892, 9/4~9/5).",
+          "next": "현재 진행 여부 확인 필요",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mqfw3ui9dc6",
@@ -500,9 +554,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-16",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1zlwWhYjNhaZNZOLHUvpdLzMptMM9M0JE",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksrmfc",
+          "date": "2025-11-15",
+          "content": "별도 진행 기록 없음. 폴더 자료: 마스턴투자운용 인수 검토 보고서·실사 및 밸류에이션 문서 3건(2025-11-15).",
+          "next": "현재 진행 여부 확인 필요",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mqkk4lw1pv7",
@@ -564,9 +627,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-19",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/19MeaadsMVcV5gdrKH1IZRthZLmrAtH0X",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxukss4ay",
+          "date": "2026-10-13",
+          "content": "별도 진행 기록 없음. 폴더 최근 자료: 내용증명(제이에스 x 박지원, 제이에스 x 한국수자원공사), 안산 건물 탁상감정(10/13 업로드).",
+          "next": "내용증명 이후 진행 상황 확인 필요",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mqlobezusft",
@@ -672,7 +744,16 @@
       "createdAt": "2026-06-20",
       "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1r2v5TqasVJbXzRTRkakvDKLPqdepZd8_",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxukstzph",
+          "date": "2026-10-27",
+          "content": "여러 개인 건을 모은 딜. 별도 진행 기록 없음. 폴더 최근 자료: 캐번클럽 Information Memorandum(M&A, 10/26), 크리에이트립 미팅 메모(10/27 업로드). 남은 할 일 2건(정석영, 이태경) 기한 2027-01-18로 미룸.",
+          "next": "할 일 2건 처리 여부 확인",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mr4arb7jbxh",
@@ -728,7 +809,16 @@
       "createdAt": "2026-07-15",
       "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1MKvDxWdIW2WUds3EsxslC1D3Kj7LO6I9",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksujzt",
+          "date": "2026-12-15",
+          "content": "하위 프로젝트 묶음(강병환·AIMA·에이스병원 등). 최근 움직임은 27_강병환: 杜雪 합류 결렬(12/10), MedSource 카탈로그 정리(12/15). 프로젝트 현황표는 10/2 갱신이 마지막. 할 일 1건(김남호·김승현 5억 상환) 기한 2027-01-18로 미룸.",
+          "next": "00_프로젝트 현황표 갱신, 5억 상환 진행 확인",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mro780krqbt",
@@ -898,9 +988,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-08-02",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1_n62iZLbk3u2gwjIXHHui9e5KmIvdv-X",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksvwlp",
+          "date": "2021-05-27",
+          "content": "별도 진행 기록 없음. 폴더 자료는 2021-05-27 진이어스 IR 자료·캡처 3건뿐.",
+          "next": "진행 여부 확인 필요(오래된 자료만 있음)",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "msnwf7jawac",
@@ -924,9 +1023,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-08-11",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1JAs8mZyI4X0klophQnn07eEpg0NrZZTk",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksw8gy",
+          "date": "2026-11-13",
+          "content": "이상만(키움) 의견: 레지던스 분양가(평당 1.25억)가 조금만 어긋나도 사업이익이 사라지는 구조, 올해 초 실사 후 드랍(분양가·토지대·뷰·MRG 없음). 알렉스에게 이상만 의견 요약 전달 카톡 초안 작성(미발송). [근거: 00_원센텀 교신 기록부]",
+          "next": "알렉스에게 의견 전달 여부 결정",
+          "status": "대기",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mth2xt6k17f",
@@ -978,9 +1086,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-09-30",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/10lRqNEyjDMoatAcMoYIKbjbB65LmOzDG",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksxyvq",
+          "date": "2026-10-13",
+          "content": "별도 진행 기록 없음. 폴더 최근 자료: 모다모다 회사소개서·제품소개서 영문 v2.0(10/13 업로드).",
+          "next": "투자 유치 대상·진행 단계 확인 필요",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mw5rk93bxsa",
@@ -1004,9 +1121,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-11-07",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1mp1jVr7Ptk_qvp9ph4NFn7vlZx7fl2VU",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxuksye3c",
+          "date": "2026-11-07",
+          "content": "알렉스가 11/6 P&L 표(영문·한글)·국문 회사요약 전달, 폴더 정리 완료. 자료 기재 수치(미검증): 프리IPO 밸류 US$1,050M, 2025A 매출 US$274M. [근거: _정리 기록]",
+          "next": "받을 자료 요청: 프리IPO Term Sheet, 한국 사업권 내용, 감사보고서·Rule 3-05 근거, 투자 주체와 알렉스 역할·보수",
+          "status": "대기",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mw6hearv5tu",
@@ -1030,9 +1156,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-11-07",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/1yxUsMpGi9oHj5aGqgDchRcxJfG0AOi0k",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxukszj9b",
+          "date": "2026-11-08",
+          "content": "알렉스가 삼성공조·그리너지 자료 전달(11/7), 원본 IR 2건 정리 완료(11/8). [근거: _정리 기록]",
+          "next": "받을 자료 요청: 메시지 작성자·역할, 삼성공조-그리너지 거래구조·단계, STO 구상안(기초자산·발행 주체·규모), 그리너지 주주명부·투자계약",
+          "status": "대기",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mwlphrn0q5c",
@@ -1056,9 +1191,18 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-11-18",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-19",
       "driveLink": "https://drive.google.com/drive/folders/11m24uPIKkX0pEePWSovG2Mau5zhbxLtO",
-      "progress": []
+      "progress": [
+        {
+          "id": "mxtxukt0erm",
+          "date": "2026-11-18",
+          "content": "WhatsApp 단톡방(김유석·알렉스)에서 김유석이 미국 RIA(SEC) 등록·사모펀드 운용·Broker-Dealer 계획 설명, Securities lawyer 소개 요청. 정상훈 측 「투자자문업 등록 검토」 송부. [근거: 00_교신 기록부]",
+          "next": "미국 Securities lawyer 소개 여부 확인",
+          "status": "대기",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mwzlh7qct6y",
@@ -1079,8 +1223,17 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-11-28",
-      "updatedAt": "2026-12-11",
-      "progress": []
+      "updatedAt": "2026-12-19",
+      "progress": [
+        {
+          "id": "mxtxukt1v1y",
+          "date": "2026-12-08",
+          "content": "红莲(본사): 8천만 원 합의안 거절, 민사소송·형사고소 계속 진행 요청(12/7). 12/8 정중호 변호사가 오종남 체불임금확인서(퇴직급여 2,315만 원, 진정인 진술만으로 발급) 전달, 红莲 질문 6개 + 추가 질문 5개, 본사 재무팀이 지급내역 재확인 예정. [근거: 00_KLB 위챗 기록부]",
+          "next": "红莲 질문 내부 검토(261208) 반영해 답변, 본사 재무팀 퇴직금 지급내역 확인 결과 받기",
+          "status": "진행중",
+          "by": "Claude"
+        }
+      ]
     },
     {
       "id": "mxix3pgkwqz",
@@ -1100,9 +1253,18 @@
       "docs": [],
       "research": [],
       "stageHistory": [],
-      "progress": [],
+      "progress": [
+        {
+          "id": "mxtxukt2hxx",
+          "date": "2026-12-16",
+          "content": "사업계획서 마스터 v5 최종·한 장 요약·내부 법률검토 메모(국문, 12/13) 작성, 12/16 중문 사업계획서·중문 메모 작성. [근거: 드라이브 폴더 파일]",
+          "next": "다음 할 일 확인 필요(중문본 전달 여부 등)",
+          "status": "진행중",
+          "by": "Claude"
+        }
+      ],
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-12"
+      "updatedAt": "2026-12-19"
     },
     {
       "id": "mxo4bopucub",
@@ -1122,9 +1284,18 @@
       "docs": [],
       "research": [],
       "stageHistory": [],
-      "progress": [],
+      "progress": [
+        {
+          "id": "mxtxukt3jdx",
+          "date": "2026-12-15",
+          "content": "12/15 김현철 대표 통화: 희망 매각가 3,000억~4,000억 원, 2단계 구조(200억 원 지분투자 → 2027.12 국내 허가 후 우선매수권), 보수 딜 규모 약 5%(김 대표 전언). 회의록·IR BOOK 요약 작성, 폴더 생성. [근거: _정리 기록]",
+          "next": "진행 전 확인: 율촌 이해충돌·내부 승인(사외이사 겸임), 보수 구조, 투자중개업 해당성, 산업기술보호법 승인·신고. 받을 자료: 주주명부·SPC, 인수금융 조건, 재무·감사, 기존 중개인 약정",
+          "status": "대기",
+          "by": "Claude"
+        }
+      ],
       "createdAt": "2026-12-15",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-19"
     },
     {
       "id": "mxr73nuid32",
@@ -1144,9 +1315,18 @@
       "docs": [],
       "research": [],
       "stageHistory": [],
-      "progress": [],
+      "progress": [
+        {
+          "id": "mxtxukt4qpj",
+          "date": "2026-12-18",
+          "content": "캔랩 사업자등록증 수령(12/17), 율촌 업무지원팀에 겸직 등록 문의 → 절차 안내 회신(12/17), conflict check 대행 요청 메일 초안 작성(12/18). [근거: _정리 기록, 05_메일 초안]",
+          "next": "conflict check 요청 메일 발송, 지방변호사회 겸직허가(변호사법 제38조 제2항 제2호), 캔랩에서 등기부·정관·선임 일정·위촉계약안·취임승낙서 양식 받기",
+          "status": "진행중",
+          "by": "Claude"
+        }
+      ],
       "createdAt": "2026-12-17",
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-19"
     },
     {
       "id": "mxr73nus43d",
@@ -1166,9 +1346,18 @@
       "docs": [],
       "research": [],
       "stageHistory": [],
-      "progress": [],
+      "progress": [
+        {
+          "id": "mxtxukt5rpa",
+          "date": "2026-12-17",
+          "content": "2025.11. 취임(취임승낙서 251114) 후 재임 중. 기존 자료는 20_분야별/04_투자·M&A·금융의 두 폴더에 있음(커넥터 권한 문제로 이 폴더로 못 옮김). [근거: _정리 기록]",
+          "next": "취임 때 율촌 겸직 등록·지방변호사회 겸직허가를 마쳤는지 확인, 기존 두 폴더를 이 폴더로 직접 옮기기",
+          "status": "참고",
+          "by": "Claude"
+        }
+      ],
       "createdAt": "2026-12-17",
-      "updatedAt": "2026-12-17"
+      "updatedAt": "2026-12-19"
     },
     {
       "id": "mxrmj9jnzna",
