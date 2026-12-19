@@ -76,6 +76,7 @@ function doGet(e) {
   if (p.key !== getKey_()) return json_({ error: '키가 맞지 않습니다' });
   if (p.op === 'list') return json_(listFolder_(p.folder));
   if (p.op === 'tag') return json_(tagFile_(p.file, p.tag, p.note));
+  if (p.op === 'recent') return json_(recentDocs_());  // v9.12 현황 탭: 최근 표시된 문서
   const want = {};
   String(p.items || '').split(',').filter(Boolean).forEach(it => {
     const [folderId, flag] = it.split(':');
@@ -415,4 +416,23 @@ function exportDocIndex() {
   sh.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
   sh.getRange(1, 12).setValue('만든 시각: ' + Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm'));
   Logger.log('문서 색인 ' + (rows.length - 1) + '줄');
+}
+
+/* ── 6) 현황 탭(v9.12): 「문서 색인」 탭에서 #최신본·#보냄·#받음 표시된 문서를 표시 날짜 순으로 돌려준다 ── */
+function recentDocs_() {
+  const id = PropertiesService.getScriptProperties().getProperty('LOG_SHEET_ID');
+  if (!id) return { files: [] };
+  const sh = SpreadsheetApp.openById(id).getSheetByName('문서 색인');
+  if (!sh) return { files: [] };
+  const v = sh.getDataRange().getValues();
+  const out = [];
+  for (let i = 1; i < v.length; i++) {
+    const r = v[i], desc = String(r[9] || '');
+    const m = /^#(최신본|보냄|받음)(?: · (\d{4}-\d{2}-\d{2}))?/.exec(desc);
+    if (!m || !r[2]) continue;
+    out.push({ dealId: r[0], deal: r[1], id: r[2], name: r[3], tag: m[1], date: m[2] || String(r[5]).slice(0, 10),
+      url: 'https://drive.google.com/file/d/' + r[2] + '/view' });
+  }
+  out.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  return { files: out.slice(0, 15), at: sh.getRange(1, 12).getValue() };
 }
