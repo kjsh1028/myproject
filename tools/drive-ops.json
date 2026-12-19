@@ -24,6 +24,27 @@
     {"id": "hy-tr-02", "op": "trash", "target": "1SYW0M3lhJbL7K9x_NnqcfeUPwaH17t0o", "note": "이상만 > 01_광진구 건국대 화양그랜드파크 아파트 이상만 (중복)"},
     {"id": "hy-tr-03", "op": "trash", "target": "1ewxZGrC0McLw-7Es1OmOPvTaXs2v8zws", "note": "이상만 > 02_광진구 화양 조합 구입 분양 (김명진 폴더의 사본)"},
     {"id": "hy-tr-04", "op": "trash", "target": "1jF5y7Vt_yaouepUUGa7qcW9J92X6jEvS", "note": "이상만 > 05_화양동 그랜드 파크 지역사업 이상만 (260205 키움 pdf·docx는 04_키움 대출검토에 사본)"},
-    {"id": "hy-tr-05", "op": "trash", "target": "1awnc3xAp7o7mRH9Wl5saKzGassJFHs9H", "note": "통합관리 > 99_중복·정리대기 (빈 폴더, 위 정리로 필요 없어짐)"}
+    {"id": "hy-tr-05", "op": "trash", "target": "1awnc3xAp7o7mRH9Wl5saKzGassJFHs9H", "note": "통합관리 > 99_중복·정리대기 (빈 폴더, 위 정리로 필요 없어짐)"},
+    {"id": "tag-261219-01", "op": "tag", "target": "1esJ2yWlp4ZKjFWwZU2lvtP0ZHEf-xadU", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-02", "op": "tag", "target": "1y9kFSmm0eu-4TYsDpH2yl2WGmfFe20rb", "tag": "최신본", "note": "자동 선정 · 이전 판 3건"},
+    {"id": "tag-261219-03", "op": "tag", "target": "16HbPKuj9LgufqnR59LXse0AeimObNz_B", "tag": "최신본", "note": "자동 선정 · 이전 판 2건"},
+    {"id": "tag-261219-04", "op": "tag", "target": "1oH1wRXrn35xfXL0gUBrxKoE9feJOb-2h", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-05", "op": "tag", "target": "1ym8gQkIP7gQAgJ0YwsOFTM57EhYyN6BT", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-06", "op": "tag", "target": "1dmFIgn0_MtoIs5a_Iw4Ce85ewfgO4gY3", "tag": "최신본", "note": "자동 선정 · 이전 판 3건"},
+    {"id": "tag-261219-07", "op": "tag", "target": "1s5LhvCjLp-Hf0P-EtlAU3R44VmQBxKfb", "tag": "최신본", "note": "자동 선정 · 이전 판 2건"},
+    {"id": "tag-261219-08", "op": "tag", "target": "1JC2-4O24d_5IpNBBBQpjN8E2CX8WRvEO", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-09", "op": "tag", "target": "1q82cVB79uULw1SrQV4q4zUo5plX8m5hz", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-10", "op": "tag", "target": "1DbUo4GMDBxltGQ3uleRoX4OUMFLeXhdk", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-11", "op": "tag", "target": "1PmlAf2jvJCeN8m5t5OztkztqIlKM9niF", "tag": "최신본", "note": "자동 선정 · 이전 판 2건"},
+    {"id": "tag-261219-12", "op": "tag", "target": "1zacHIG6B-bUWScQV69wEMfzQYPCn10Hh", "tag": "최신본", "note": "자동 선정 · 이전 판 2건"},
+    {"id": "tag-261219-13", "op": "tag", "target": "1SX9_p1o1vybj3Ch1NCKFMMRCR29rT7Sb", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-14", "op": "tag", "target": "1bXIyRpZzJXtwSOTF5MCmTvkMA6VrM1xf", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-15", "op": "tag", "target": "1xFUwpbWkfcF5feQkHKg1Wz9Ef6oiRlOv", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-16", "op": "tag", "target": "1MJECimpay5TMRHOJ2nsNrJNiryk_1Nyh", "tag": "최신본", "note": "자동 선정 · 이전 판 2건"},
+    {"id": "tag-261219-17", "op": "tag", "target": "1ngzeTuQn9c8UrhDGlVq0-GST4eTpRdg2", "tag": "최신본", "note": "자동 선정 · 이전 판 2건"},
+    {"id": "tag-261219-18", "op": "tag", "target": "1zRQbnEpaJyDCAOtshliiuwBrMmsqJdwC", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-19", "op": "tag", "target": "1olwpzG07l0ONd0CWbFR8o2T8YZxjEmxW", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"},
+    {"id": "tag-261219-20", "op": "tag", "target": "1Ov409iiUz0fdpFkrm-WMZE1MCHWAWe5E", "tag": "최신본", "note": "자동 선정 · 이전 판 4건"},
+    {"id": "tag-261219-21", "op": "tag", "target": "1kB32P9J6oTEuSJ-Es2t-R03_eQyie4lr", "tag": "최신본", "note": "자동 선정 · 이전 판 1건"}
   ]
 }
