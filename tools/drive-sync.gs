@@ -374,11 +374,10 @@ function exportDocIndex() {
   if (res.getResponseCode() !== 200) { log_([['오류', '문서 색인', 'GitHub 데이터 읽기 실패: HTTP ' + res.getResponseCode()]]); return; }
   const data = JSON.parse(res.getContentText('UTF-8'));
   const deleted = data.deleted || [];
-  const me = Session.getEffectiveUser().getEmail();
   const tz = 'Asia/Shanghai', MAX = 1500, started = Date.now();
   const rows = [['딜ID', '딜', '파일ID', '파일명', '경로', '수정일시', '만든일시', '크기', '종류', '설명 첫 줄', '본인 소유']];
   const done = {};
-  (data.deals || []).forEach(d => {
+  (data.deals || []).slice().sort((a, b) => (/개인 일/.test(a.name) ? 1 : 0) - (/개인 일/.test(b.name) ? 1 : 0)).forEach(d => {
     if (!isActive_(d) || deleted.indexOf(d.id) >= 0) return;
     const fid = folderIdOf_(d.driveLink);
     if (!fid || done[fid]) return;
@@ -393,8 +392,7 @@ function exportDocIndex() {
         const f = fs.next();
         if (f.isTrashed()) continue;
         n++;
-        let own = '';
-        try { const o = f.getOwner(); own = o && o.getEmail() === me ? 'Y' : 'N'; } catch (e) { own = '?'; }
+        const own = '';  // 소유자 조회는 느려서 생략(tag 작업이 실행 때 본인 소유인지 다시 확인함)
         rows.push([d.id, d.name, f.getId(), f.getName(), path,
           Utilities.formatDate(f.getLastUpdated(), tz, 'yyyy-MM-dd HH:mm'),
           Utilities.formatDate(f.getDateCreated(), tz, 'yyyy-MM-dd HH:mm'),
