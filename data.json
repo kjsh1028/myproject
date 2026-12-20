@@ -1490,6 +1490,37 @@
       ],
       "createdAt": "2026-12-17",
       "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "mxvrtfqrtjw",
+      "name": "로펌 프로젝트 (업무 체계·데이터 관리 구축)",
+      "category": "important",
+      "type": "내부 체계 구축",
+      "stage": "",
+      "fee": "",
+      "currency": "KRW",
+      "country": "한국·중국",
+      "desc": "정상훈 변호사와 Claude가 함께 대형 로펌 수준의 업무 체계를 만드는 프로젝트(2026-12-20 시작). 과제는 하나씩 진행: ① 사건 통합 대장+컨플릭트 사전 점검+견적 기록 ② 의견 결론 기록 ③ 소개처 관리 ④ 중요 결과물 독립 검토 ⑤ 표준 조항·선례 ⑥ 업무 프로세스 표준 ⑦ 보안·컴플라이언스 점검. 기존 스킬·앱 체계는 유지하고 작게 고침. 단계: 구조화(사용자 지정). 업무지침 v1.0은 00_관리 폴더.",
+      "contact": "",
+      "driveLink": "https://drive.google.com/drive/folders/16YYzZ-urwSYVhH8IZfkQLH7_j3yIfeKC",
+      "personIds": [],
+      "actions": [],
+      "timeline": [],
+      "docs": [],
+      "research": [],
+      "stageHistory": [],
+      "progress": [
+        {
+          "id": "mxvrtfqsp",
+          "date": "2026-12-20",
+          "content": "프로젝트 등록, 드라이브 폴더(50_로펌 프로젝트)·업무지침 v1.0 작성",
+          "next": "첫 과제(사건 통합 대장) 범위·항목 정하기",
+          "status": "진행중",
+          "by": "Claude"
+        }
+      ],
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20"
     }
   ],
   "people": [
