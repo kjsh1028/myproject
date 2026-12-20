@@ -1,4 +1,4 @@
-// Service Worker v9.12 - skip anthropic API requests
+// Service Worker v9.13 - skip anthropic API requests
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => { 
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))));

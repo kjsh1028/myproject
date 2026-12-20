@@ -484,7 +484,10 @@ textarea { resize: none; line-height: 1.6; }
 </div>
 
 <script>
-var VER = '9.12';
+var VER = '9.13';
+/* v9.13: 할일 탭·대시보드에서 빼고 딜 화면에서만 관리하는 딜 */
+var TODO_HIDDEN_DEALS=['mxix3pgkwqz']; /* 황동욱 한약 공장 프로젝트 */
+function todoHidden(d){ return !!(d&&(d.hideTodo||TODO_HIDDEN_DEALS.indexOf(d.id)>=0)); }
 var STAGES = ['발굴','검토','협의','구조화','실행','클로징','완료','중단'];
 var ASTAGES = ['발굴','검토','협의','구조화','실행','클로징'];
 var TYPES = ['M&A','자금조달','부동산','IPO·상장','무역','엔터테인먼트','투자자문','법적분쟁','전략기획','마케팅','의료밸류체인','기타'];
@@ -802,6 +805,7 @@ function renderTodo(){
   try{
   var all=[];
   DB.deals.forEach(function(d){
+    if(todoHidden(d)) return;
     (d.actions||[]).forEach(function(a,ai){ all.push({a:a,i:ai,dealName:d.name,dealId:d.id}); });
   });
   var und=(todoStatus==='undone');
@@ -869,6 +873,7 @@ function setTodoFilter(f){ todoFilter=f; renderTodo(); }
 function openTodoProjectPicker(){
   var h='';
   DB.deals.forEach(function(d){
+    if(todoHidden(d)) return;
     h+='<div class="person-row" onclick="setTodoFilter(\''+d.id+'\');closeModal()" style="padding:13px 0">';
     h+='<div style="width:8px;height:8px;border-radius:50%;background:#2c3e6b;flex-shrink:0"></div>';
     h+='<div style="flex:1;font-size:16px;margin-left:12px">'+d.name+'</div></div>';
@@ -876,7 +881,7 @@ function openTodoProjectPicker(){
   showModal('프로젝트 선택', h, [{label:'닫기',fn:'closeModal()',g:true}]);
 }
 function openAddTodoModal(){
-  window._todoDeals=DB.deals.filter(function(d){ return d.category!=='archived'&&d.category!=='drop'; });
+  window._todoDeals=DB.deals.filter(function(d){ return d.category!=='archived'&&d.category!=='drop'&&!todoHidden(d); });
   window._selectedTodoDealId='';
   showModal('새 할일 추가',
     '<label>딜 *</label>'+
@@ -1018,7 +1023,7 @@ function renderDash(){
   var sec=function(t,col,body){ return '<div style="padding:14px 16px;border-bottom:1px solid var(--bd)"><div style="font-size:12px;color:'+col+';letter-spacing:.07em;font-weight:600;margin-bottom:6px">'+t+'</div>'+body+'</div>'; };
   // 이번 주 할 일 (기한 초과 포함)
   var urgent=[];
-  DB.deals.forEach(function(d){ (d.actions||[]).forEach(function(a,ai){ if(a.done) return; var dl=dLeft(a.due); if(dl!==null&&dl<=7) urgent.push({a:a,dealName:d.name,dealId:d.id,dl:dl}); }); });
+  DB.deals.forEach(function(d){ if(todoHidden(d)) return; (d.actions||[]).forEach(function(a,ai){ if(a.done) return; var dl=dLeft(a.due); if(dl!==null&&dl<=7) urgent.push({a:a,dealName:d.name,dealId:d.id,dl:dl}); }); });
   urgent.sort(function(a,b){ return a.dl-b.dl; });
   // 소식 없는 딜: 마지막 진행·미팅 기록(없으면 수정일)부터 14일+
   var quiet=active.map(function(d){ var lg=dealLog(d)[0]; return {d:d,n:daysAgo(lg?lg.date:d.updatedAt),has:!!lg}; }).filter(function(x){ return x.n>14; });
