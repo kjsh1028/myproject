@@ -735,6 +735,13 @@
           "note": "",
           "done": true,
           "doneAt": "2026-10-10"
+        },
+        {
+          "id": "mxzwz44oxz9",
+          "title": "용산 래미안 구동기 교체비 108,000원 입금 확인",
+          "due": "2026-12-30",
+          "note": "12/23 거실·침실1 구동기 2개 새것으로 교체(54,000원×2). 비용은 관리비에 부과되고, 부동산이 108,000원을 내 계좌로 입금하라고 전달하기로 함. 계좌번호는 12/23 카톡으로 보냄. ① 입금 확인 ② 관리비 고지서에 108,000원 부과됐는지 확인",
+          "done": false
         }
       ],
       "timeline": [],
@@ -742,7 +749,7 @@
       "research": [],
       "stageHistory": [],
       "createdAt": "2026-06-20",
-      "updatedAt": "2026-12-19",
+      "updatedAt": "2026-12-23",
       "driveLink": "https://drive.google.com/drive/folders/1r2v5TqasVJbXzRTRkakvDKLPqdepZd8_",
       "progress": [
         {
